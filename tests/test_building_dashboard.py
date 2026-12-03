@@ -23,13 +23,61 @@ BUILDING_NAMES = (
 def run_dashboard(monkeypatch) -> AppTest:
     """Run the dashboard with no signing key in the test process environment."""
     monkeypatch.delenv("LEDGER_KEY", raising=False)
-    return AppTest.from_file(str(APP_PATH)).run()
+    app = AppTest.from_file(str(APP_PATH))
+    app.session_state["active_page"] = "Campus Overview"
+    return app.run()
 
 
 def open_building_intelligence(app: AppTest) -> AppTest:
     """Use the overview shortcut to open the building page."""
     app.button(key="overview_nav_building").click().run()
     return app
+
+
+def test_home_is_default_and_get_started_opens_overview(monkeypatch) -> None:
+    """New sessions land on an analytics-free Home, with a working CTA."""
+    monkeypatch.delenv("LEDGER_KEY", raising=False)
+    app = AppTest.from_file(str(APP_PATH)).run()
+
+    assert not app.exception
+    assert app.radio(key="active_page").value == "Home"
+    assert app.radio(key="active_page").options[0] == "Home"
+    assert len(app.radio(key="active_page").options) == 11
+    assert app.metric == []
+    assert app.get("plotly_chart") == []
+    assert any(button.key == "home_get_started" for button in app.button)
+    home_text = "\n".join(str(element.value) for element in app.markdown)
+    for required_text in (
+        "Campus-Ledger &rsaquo; Home",
+        "Welcome to Campus-Ledger",
+        "A smarter campus. A greener future.",
+        "Team Aether",
+        "SUSTAIN-IQ 2026",
+        "CE 05",
+        "synthetic demonstration data",
+        "Understand your campus electricity consumption",
+        "Maintain transparent and trustworthy energy records",
+        "Identify opportunities for a more sustainable campus",
+        "Energy Management",
+        "Building Intelligence",
+        "Smart Sustainability",
+        "Transparent Auditing",
+        "Visvesvaraya Technological University, CPGS Mysuru",
+    ):
+        assert required_text.casefold() in home_text.casefold()
+    assert "sha-256" not in home_text.casefold()
+    assert "cryptographic hash" not in home_text.casefold()
+
+    app.button(key="home_get_started").click().run()
+    assert not app.exception
+    assert app.radio(key="active_page").value == "Campus Overview"
+    assert any(metric.label == "Solar generated · kWh" for metric in app.metric)
+    assert any(
+        chart.key == "overview_building_emissions"
+        for chart in app.get("plotly_chart")
+    )
+    overview_text = "\n".join(str(element.value) for element in app.markdown)
+    assert "Campus-Ledger &rsaquo; Campus Overview" in overview_text
 
 
 def test_campus_overview_is_default_and_building_navigation_returns(
@@ -57,6 +105,7 @@ def test_campus_overview_is_default_and_building_navigation_returns(
     assert all(
         option in app.radio(key="active_page").options
         for option in (
+            "Home",
             "Campus Overview",
             "Smart Campus Building Intelligence",
             "Smart Sustainability Insights",
@@ -281,6 +330,51 @@ def test_building_date_hour_map_metric_and_detail_selectors_work(
     )
     map_spec = json.loads(map_chart.proto.spec)
     assert selected_metric in map_spec["layout"]["title"]["text"]
+    building_traces = [
+        trace
+        for trace in map_spec["data"]
+        if trace.get("meta", {}).get("kind") == "building"
+    ]
+    assert {trace["name"] for trace in building_traces} == set(BUILDING_NAMES)
+    assert all(trace["type"] == "mesh3d" for trace in building_traces)
+    assert all(trace["coloraxis"] == "coloraxis" for trace in building_traces)
+    assert all(
+        trace["customdata"][0][0] == trace["name"]
+        and trace["customdata"][0][1].startswith("2026-01-01 11:")
+        for trace in building_traces
+    )
+    hover_template = building_traces[0]["hovertemplate"]
+    assert all(
+        label in hover_template
+        for label in (
+            "Illustrative simulated allocation",
+            "Electricity consumption",
+            "Solar energy allocation",
+            "Grid electricity allocation",
+            "Diesel energy allocation",
+            "Renewable energy share",
+            "Carbon emissions",
+            "Parent data quality",
+        )
+    )
+    layout = map_spec["layout"]
+    scene = layout["scene"]
+    assert layout["height"] == 700
+    assert layout["autosize"] is True
+    assert scene["dragmode"] == "orbit"
+    assert scene["uirevision"] == "smart-campus-camera-0"
+    assert scene["camera"]["eye"] == {"x": 1.12, "y": -1.3, "z": 0.9}
+    assert layout["hoverlabel"]["font"]["size"] == 17
+    assert layout["coloraxis"]["colorbar"]["tickfont"]["size"] == 16
+    assert layout["coloraxis"]["colorbar"]["title"]["font"]["size"] == 17
+    building_labels = next(
+        trace for trace in map_spec["data"] if trace.get("name") == "Building names"
+    )
+    assert building_labels["textfont"]["size"] == 19
+    assert map_spec["layout"]["coloraxis"]["showscale"]
+    assert any(
+        button.key == "building_map_reset_camera" for button in app.button
+    )
 
     app.selectbox(key="building_detail_widget").select("Library").run()
     assert not app.exception
@@ -303,6 +397,20 @@ def test_building_date_hour_map_metric_and_detail_selectors_work(
     assert app.selectbox(key="building_analysis_hour_widget").value == 11
     assert app.selectbox(key="building_map_metric_widget").value == selected_metric
     assert app.selectbox(key="building_detail_widget").value == "Library"
+    app.button(key="building_map_reset_camera").click().run()
+    assert not app.exception
+    map_chart = next(
+        chart
+        for chart in app.get("plotly_chart")
+        if chart.key == "smart_campus_map"
+    )
+    map_spec = json.loads(map_chart.proto.spec)
+    assert map_spec["layout"]["scene"]["uirevision"] == "smart-campus-camera-1"
+    assert map_spec["layout"]["scene"]["camera"]["eye"] == {
+        "x": 1.12,
+        "y": -1.3,
+        "z": 0.9,
+    }
 
 
 def test_audit_and_cryptographic_pages_remain_navigable(monkeypatch) -> None:

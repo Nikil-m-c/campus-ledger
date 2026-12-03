@@ -258,6 +258,9 @@ def test_energy_alert_navigation_and_controls(monkeypatch) -> None:
     app = AppTest.from_file(str(APP_PATH)).run()
 
     assert not app.exception
+    assert app.radio(key="active_page").value == "Home"
+    app.button(key="home_get_started").click().run()
+    assert not app.exception
     assert "Smart Energy Alerts" in app.radio(key="active_page").options
     assert any(button.key == "overview_nav_energy_alerts" for button in app.button)
     app.button(key="overview_nav_energy_alerts").click().run()

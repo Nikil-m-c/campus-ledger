@@ -89,6 +89,7 @@ BUILDING_MAP_POSITIONS = {
     "Canteen": (2, 0),
 }
 NAVIGATION_OPTIONS = (
+    "Home",
     "Campus Overview",
     "Smart Campus Building Intelligence",
     "Smart Sustainability Insights",
@@ -276,6 +277,9 @@ def apply_dashboard_style() -> None:
             background: #103D30;
             border-color: #103D30;
         }
+        div.stButton > button[kind="primary"] p {
+            color: #ffffff !important;
+        }
         div.stButton > button[kind="primary"]:hover {
             background: #21865B;
             border-color: #21865B;
@@ -343,6 +347,126 @@ def apply_dashboard_style() -> None:
             letter-spacing: 0.055em;
             margin-top: 0.55rem;
             padding: 0.38rem 0.72rem;
+        }
+        .home-welcome {
+            align-items: center;
+            background: #103D30;
+            border: 1px solid #21865B;
+            border-radius: 16px;
+            box-shadow: 0 4px 14px rgba(16, 61, 48, 0.12);
+            color: #ffffff;
+            display: grid;
+            gap: 2rem;
+            grid-template-columns: minmax(0, 1.7fr) minmax(220px, 0.7fr);
+            margin: 0.15rem 0 1rem;
+            padding: clamp(1.5rem, 3vw, 2.5rem);
+        }
+        .home-welcome-title {
+            color: #ffffff;
+            font-size: clamp(2.4rem, 3.5vw, 3.1rem);
+            font-weight: 750;
+            letter-spacing: -0.035em;
+            line-height: 1.1;
+            margin: 0.45rem 0;
+        }
+        .home-welcome-tagline {
+            color: #CBE8D7;
+            font-size: clamp(1.35rem, 1.8vw, 1.6rem);
+            font-weight: 700;
+            line-height: 1.3;
+            margin: 0.6rem 0;
+        }
+        .home-welcome-description {
+            color: #F1F7F3;
+            font-size: clamp(1.05rem, 1.2vw, 1.2rem);
+            font-weight: 500;
+            line-height: 1.55;
+            margin: 0.7rem 0 0;
+            max-width: 62rem;
+        }
+        .home-welcome-meta {
+            border-left: 1px solid rgba(203, 232, 215, 0.45);
+            padding-left: 1.5rem;
+        }
+        .home-breadcrumb {
+            color: #E5F1E9;
+            font-size: 1.05rem;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+        .home-disclosure {
+            background: #DCEBDD;
+            border: 1px solid #BFE7D2;
+            border-radius: 10px;
+            color: #103D30;
+            display: inline-block;
+            font-size: 0.9rem;
+            font-weight: 750;
+            letter-spacing: 0.04em;
+            line-height: 1.4;
+            margin-top: 0.8rem;
+            padding: 0.55rem 0.7rem;
+        }
+        .home-section {
+            margin-top: 1.35rem;
+        }
+        .home-section-title {
+            color: #103D30;
+            font-size: clamp(1.55rem, 1.9vw, 1.8rem);
+            font-weight: 750;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            margin: 0 0 0.8rem;
+        }
+        .home-card-grid {
+            display: grid;
+            gap: 1rem;
+        }
+        .home-principles-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .home-capabilities-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        .home-card {
+            background: #ffffff;
+            border: 1px solid #DCE7E0;
+            border-left: 4px solid #21865B;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(16, 61, 48, 0.05);
+            min-height: 8.5rem;
+            padding: 1.05rem 1.15rem;
+        }
+        .home-card-title {
+            color: #103D30;
+            font-size: clamp(1.375rem, 1.5vw, 1.5rem);
+            font-weight: 750;
+            line-height: 1.25;
+            margin: 0 0 0.45rem;
+        }
+        .home-card p {
+            color: #40594D;
+            font-size: clamp(1rem, 1.05vw, 1.1rem);
+            font-weight: 500;
+            line-height: 1.5;
+            margin: 0;
+        }
+        .home-footer {
+            align-items: center;
+            background: #ffffff;
+            border: 1px solid #DCE7E0;
+            border-radius: 12px;
+            color: #40594D;
+            display: flex;
+            flex-wrap: wrap;
+            font-size: 1rem;
+            gap: 0.6rem 1.5rem;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            padding: 1rem 1.2rem;
+        }
+        .home-footer strong {
+            color: #103D30;
         }
         [data-testid="stSidebar"] {
             background: #E7EFEA;
@@ -484,6 +608,29 @@ def apply_dashboard_style() -> None:
             }
             .ledger-title {
                 font-size: clamp(2rem, 8vw, 2.5rem);
+            }
+            .home-welcome {
+                align-items: flex-start;
+                gap: 1.1rem;
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .home-welcome-meta {
+                border-left: 0;
+                border-top: 1px solid rgba(203, 232, 215, 0.45);
+                padding-left: 0;
+                padding-top: 0.9rem;
+            }
+            .home-welcome-title {
+                font-size: clamp(2rem, 8vw, 2.6rem);
+            }
+            .home-principles-grid,
+            .home-capabilities-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .home-footer {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 0.35rem;
             }
             [data-testid="stMain"] h1 {
                 font-size: 1.8rem !important;
@@ -814,6 +961,94 @@ def navigate_to_page(page: str) -> None:
     """Persist the page selected by a compact dashboard navigation button."""
     if page in NAVIGATION_OPTIONS:
         st.session_state["active_page"] = page
+
+
+def show_home_page() -> None:
+    """Render the welcoming, analytics-free platform introduction."""
+    st.markdown(
+        """
+        <section class="home-welcome">
+            <div>
+                <div class="ledger-eyebrow">Team Aether · SUSTAIN-IQ 2026 · CE 05</div>
+                <div class="home-welcome-title">Welcome to Campus-Ledger</div>
+                <div class="home-welcome-tagline">
+                    A smarter campus. A greener future.
+                </div>
+                <p class="home-welcome-description">
+                    An intelligent platform that helps educational institutions
+                    understand energy consumption, improve sustainability and
+                    maintain trustworthy carbon records.
+                </p>
+            </div>
+            <div class="home-welcome-meta">
+                <div class="home-breadcrumb">Campus-Ledger &rsaquo; Home</div>
+                <div class="home-disclosure">
+                    SYNTHETIC DEMONSTRATION DATA · NOT LIVE MONITORING
+                </div>
+            </div>
+        </section>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.button(
+        "Get Started",
+        type="primary",
+        key="home_get_started",
+        on_click=navigate_to_page,
+        args=("Campus Overview",),
+    )
+    st.markdown(
+        """
+        <section class="home-section">
+            <div class="home-section-title" role="heading" aria-level="2">
+                Core principles
+            </div>
+            <div class="home-card-grid home-principles-grid">
+                <article class="home-card">
+                    <div class="home-card-title" role="heading" aria-level="3">Measure</div>
+                    <p>Understand your campus electricity consumption and environmental impact.</p>
+                </article>
+                <article class="home-card">
+                    <div class="home-card-title" role="heading" aria-level="3">Verify</div>
+                    <p>Maintain transparent and trustworthy energy records.</p>
+                </article>
+                <article class="home-card">
+                    <div class="home-card-title" role="heading" aria-level="3">Reduce</div>
+                    <p>Identify opportunities for a more sustainable campus.</p>
+                </article>
+            </div>
+        </section>
+        <section class="home-section">
+            <div class="home-section-title" role="heading" aria-level="2">
+                Platform capabilities
+            </div>
+            <div class="home-card-grid home-capabilities-grid">
+                <article class="home-card">
+                    <div class="home-card-title" role="heading" aria-level="3">Energy Management</div>
+                    <p>Understand energy patterns and make informed campus decisions.</p>
+                </article>
+                <article class="home-card">
+                    <div class="home-card-title" role="heading" aria-level="3">Building Intelligence</div>
+                    <p>Explore how energy use is shared across campus buildings.</p>
+                </article>
+                <article class="home-card">
+                    <div class="home-card-title" role="heading" aria-level="3">Smart Sustainability</div>
+                    <p>Find practical ways to improve campus sustainability.</p>
+                </article>
+                <article class="home-card">
+                    <div class="home-card-title" role="heading" aria-level="3">Transparent Auditing</div>
+                    <p>Review clear records and understand how they can be verified.</p>
+                </article>
+            </div>
+        </section>
+        <footer class="home-footer">
+            <strong>Developed by Team Aether</strong>
+            <span>Visvesvaraya Technological University, CPGS Mysuru</span>
+            <span>Measure. Verify. Reduce.</span>
+        </footer>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 def persist_selectbox_value(widget_key: str, state_key: str) -> None:
@@ -2365,12 +2600,22 @@ def show_building_intelligence_map(
     selected_hour_data: pd.DataFrame,
     metric_label: str,
 ) -> None:
-    """Render the interactive conceptual campus map for one selected hour."""
+    """Render an illustrative, interactive 3D campus for one selected hour."""
     st.markdown("#### Illustrative campus map")
     st.caption(
-        "Conceptual layout only; this is not a geographic map. Colour represents "
-        "the selected metric's magnitude, not an efficiency rating."
+        "Conceptual 3D layout only; building sizes and locations are illustrative, "
+        "not actual campus measurements. Building energy values are simulated "
+        "allocations from the selected campus hour."
     )
+    if st.button(
+        "Reset camera view",
+        key="building_map_reset_camera",
+        help="Restore the default campus camera angle and zoom.",
+    ):
+        st.session_state["building_map_camera_revision"] = (
+            st.session_state.get("building_map_camera_revision", 0) + 1
+        )
+    camera_revision = st.session_state.get("building_map_camera_revision", 0)
     metric_column, color_scale, unit = BUILDING_MAP_METRICS[metric_label]
     map_data = selected_hour_data.set_index("building").reindex(
         [building.name for building in DEFAULT_BUILDINGS]
@@ -2379,92 +2624,526 @@ def show_building_intelligence_map(
         st.warning("One or more building values are unavailable for this selected hour.")
         return
 
-    positions = [BUILDING_MAP_POSITIONS[name] for name in map_data.index]
-    selected_timestamp = map_data["timestamp"].iloc[0]
-    custom_data = [
-        [
-            building_name,
-            row.timestamp.strftime("%Y-%m-%d %H:%M"),
-            row.total_energy_kwh,
-            row.solar_self_kwh,
-            row.grid_kwh,
-            row.diesel_kwh,
-            row.renewable_share,
-            row.emissions_kg,
-            row.quality if pd.notna(row.quality) else "Unknown / missing",
-        ]
-        for building_name, row in map_data.iterrows()
-    ]
     values = map_data[metric_column].astype(float).tolist()
     maximum = max(values, default=0.0)
     color_maximum = 1.0 if metric_column == "renewable_share" else max(maximum, 1.0)
     tick_format = ".0%" if metric_column == "renewable_share" else ",.2f"
-    figure = go.Figure(
-        go.Scatter(
-            x=[position[0] for position in positions],
-            y=[position[1] for position in positions],
-            mode="markers+text",
-            text=[
-                "Engineering<br>Block",
-                "Library",
-                "Computer<br>Labs",
-                "Hostel",
-                "Administration<br>Block",
-                "Canteen",
-            ],
-            textposition="middle center",
-            textfont={"size": 16, "color": PRIMARY_GREEN},
-            marker={
-                "symbol": "square",
-                "size": 104,
-                "color": values,
-                "colorscale": color_scale,
-                "cmin": 0,
-                "cmax": color_maximum,
-                "showscale": True,
-                "colorbar": {
-                    "title": {
-                        "text": metric_label,
-                        "font": {"size": 16, "color": PRIMARY_GREEN},
-                    },
-                    "tickformat": tick_format,
-                    "tickfont": {"size": 16},
-                    "thickness": 14,
-                },
-                "line": {"color": PRIMARY_GREEN, "width": 2},
-            },
-            customdata=custom_data,
-            hovertemplate=(
-                "<b>%{customdata[0]}</b><br>"
-                "Selected hour: %{customdata[1]}<br>"
-                "Consumption: %{customdata[2]:,.2f} kWh<br>"
-                "Allocated solar: %{customdata[3]:,.2f} kWh<br>"
-                "Grid electricity: %{customdata[4]:,.2f} kWh<br>"
-                "Diesel electricity: %{customdata[5]:,.2f} kWh<br>"
-                "Renewable share: %{customdata[6]:.1%}<br>"
-                "Emissions: %{customdata[7]:,.2f} kg CO₂<br>"
-                "Parent data quality: %{customdata[8]}<extra></extra>"
-            ),
+    architecture = {
+        "Engineering Block": (10.0, 7.0, 3, 2.5, "parapet"),
+        "Library": (11.0, 8.0, 2, 2.6, "canopy"),
+        "Computer Labs": (9.5, 7.5, 3, 2.4, "lab_roof"),
+        "Hostel": (8.5, 9.0, 5, 2.3, "penthouse"),
+        "Administration Block": (9.0, 7.0, 2, 2.5, "portico"),
+        "Canteen": (9.0, 6.5, 1, 3.0, "gable"),
+    }
+
+    def append_box(
+        vertices: list[tuple[float, float, float]],
+        faces: list[tuple[int, int, int]],
+        center_x: float,
+        center_y: float,
+        bottom: float,
+        width: float,
+        depth: float,
+        height: float,
+    ) -> list[tuple[float, float, float]]:
+        """Append a closed rectangular building part to a Mesh3d."""
+        left, right = center_x - width / 2, center_x + width / 2
+        front, back = center_y - depth / 2, center_y + depth / 2
+        top = bottom + height
+        points = [
+            (left, front, bottom),
+            (right, front, bottom),
+            (right, back, bottom),
+            (left, back, bottom),
+            (left, front, top),
+            (right, front, top),
+            (right, back, top),
+            (left, back, top),
+        ]
+        offset = len(vertices)
+        vertices.extend(points)
+        faces.extend(
+            (offset + i, offset + j, offset + k)
+            for i, j, k in (
+                (0, 2, 1), (0, 3, 2),
+                (4, 5, 6), (4, 6, 7),
+                (0, 1, 5), (0, 5, 4),
+                (1, 2, 6), (1, 6, 5),
+                (2, 3, 7), (2, 7, 6),
+                (3, 0, 4), (3, 4, 7),
+            )
+        )
+        return points
+
+    def add_box_outline(points: list[tuple[float, float, float]]) -> None:
+        edges = (
+            (0, 1), (1, 2), (2, 3), (3, 0),
+            (4, 5), (5, 6), (6, 7), (7, 4),
+            (0, 4), (1, 5), (2, 6), (3, 7),
+        )
+        for start, end in edges:
+            outline_x.extend((points[start][0], points[end][0], None))
+            outline_y.extend((points[start][1], points[end][1], None))
+            outline_z.extend((points[start][2], points[end][2], None))
+
+    def add_hover_data(building_name: str, row: pd.Series) -> list[object]:
+        return [
+            building_name,
+            pd.Timestamp(row["timestamp"]).strftime("%Y-%m-%d %H:%M"),
+            float(row["total_energy_kwh"]),
+            float(row["solar_self_kwh"]),
+            float(row["grid_kwh"]),
+            float(row["diesel_kwh"]),
+            float(row["renewable_share"]),
+            float(row["emissions_kg"]),
+            str(row["quality"]) if pd.notna(row["quality"]) else "Unknown / missing",
+        ]
+
+    hover_template = (
+        "<b>%{customdata[0]}</b><br>"
+        "Illustrative simulated allocation · not independently metered<br>"
+        "Selected hour: %{customdata[1]}<br>"
+        "Electricity consumption: %{customdata[2]:,.2f} kWh<br>"
+        "Solar energy allocation: %{customdata[3]:,.2f} kWh<br>"
+        "Grid electricity allocation: %{customdata[4]:,.2f} kWh<br>"
+        "Diesel energy allocation: %{customdata[5]:,.2f} kWh<br>"
+        "Renewable energy share: %{customdata[6]:.1%}<br>"
+        "Carbon emissions: %{customdata[7]:,.2f} kg CO₂<br>"
+        "Parent data quality: %{customdata[8]}<extra></extra>"
+    )
+
+    figure = go.Figure()
+    outline_x: list[float | None] = []
+    outline_y: list[float | None] = []
+    outline_z: list[float | None] = []
+    window_x: list[float] = []
+    window_y: list[float] = []
+    window_z: list[float] = []
+    window_customdata: list[list[object]] = []
+    door_x: list[float] = []
+    door_y: list[float] = []
+    door_z: list[float] = []
+    door_customdata: list[list[object]] = []
+    label_x: list[float] = []
+    label_y: list[float] = []
+    label_z: list[float] = []
+    label_text: list[str] = []
+
+    figure.add_trace(
+        go.Mesh3d(
+            name="Campus grounds",
+            x=[-12, 52, 52, -12],
+            y=[-10, -10, 30, 30],
+            z=[0, 0, 0, 0],
+            i=[0, 0],
+            j=[1, 2],
+            k=[2, 3],
+            color="#E5EEE7",
+            flatshading=True,
+            hoverinfo="skip",
+            showlegend=False,
         )
     )
+
+    landscape_x: list[float] = []
+    landscape_y: list[float] = []
+    landscape_z: list[float] = []
+    landscape_i: list[int] = []
+    landscape_j: list[int] = []
+    landscape_k: list[int] = []
+    landscape_patches = (
+        (-9, -6, -4, 3),
+        (46, 49, -4, 3),
+        (-9, -6, 17, 24),
+        (46, 49, 17, 24),
+    )
+    for left, right, front, back in landscape_patches:
+        offset = len(landscape_x)
+        landscape_x.extend((left, right, right, left))
+        landscape_y.extend((front, front, back, back))
+        landscape_z.extend((0.08, 0.08, 0.08, 0.08))
+        landscape_i.extend((offset, offset))
+        landscape_j.extend((offset + 1, offset + 2))
+        landscape_k.extend((offset + 2, offset + 3))
+    figure.add_trace(
+        go.Mesh3d(
+            name="Landscaped areas",
+            x=landscape_x,
+            y=landscape_y,
+            z=landscape_z,
+            i=landscape_i,
+            j=landscape_j,
+            k=landscape_k,
+            color="#BFD8C1",
+            flatshading=True,
+            hoverinfo="skip",
+            showlegend=False,
+        )
+    )
+
+    road_x: list[float | None] = []
+    road_y: list[float | None] = []
+    road_z: list[float | None] = []
+    road_segments = (
+        ((-10, 10, 0.16), (50, 10, 0.16)),
+        ((10, -9, 0.16), (10, 29, 0.16)),
+        ((30, -9, 0.16), (30, 29, 0.16)),
+        ((-10, -8, 0.16), (50, -8, 0.16)),
+        ((-10, 28, 0.16), (50, 28, 0.16)),
+    )
+    for start, end in road_segments:
+        road_x.extend((start[0], end[0], None))
+        road_y.extend((start[1], end[1], None))
+        road_z.extend((start[2], end[2], None))
+    figure.add_trace(
+        go.Scatter3d(
+            name="Campus pathways",
+            x=road_x,
+            y=road_y,
+            z=road_z,
+            mode="lines",
+            line={"color": "#C9BFA9", "width": 9},
+            hoverinfo="skip",
+            showlegend=False,
+        )
+    )
+
+    for building_name, row in map_data.iterrows():
+        grid_column, grid_row = BUILDING_MAP_POSITIONS[building_name]
+        center_x, center_y = grid_column * 20.0, grid_row * 20.0
+        width, depth, floor_count, floor_height, roof_style = architecture[
+            building_name
+        ]
+        base_z = 0.28
+        building_top = base_z + floor_count * floor_height
+        hover_data = add_hover_data(building_name, row)
+        vertices: list[tuple[float, float, float]] = []
+        faces: list[tuple[int, int, int]] = []
+
+        body_points = append_box(
+            vertices, faces, center_x, center_y, base_z, width, depth,
+            floor_count * floor_height,
+        )
+        add_box_outline(body_points)
+
+        for floor_index in range(1, floor_count):
+            floor_z = base_z + floor_index * floor_height
+            left, right = center_x - width / 2, center_x + width / 2
+            front, back = center_y - depth / 2 - 0.035, center_y + depth / 2
+            for start, end in (
+                ((left, front, floor_z), (right, front, floor_z)),
+                ((left, back, floor_z), (right, back, floor_z)),
+                ((left, front, floor_z), (left, back, floor_z)),
+                ((right, front, floor_z), (right, back, floor_z)),
+            ):
+                outline_x.extend((start[0], end[0], None))
+                outline_y.extend((start[1], end[1], None))
+                outline_z.extend((start[2], end[2], None))
+
+        if roof_style == "gable":
+            left, right = center_x - width / 2, center_x + width / 2
+            front, back = center_y - depth / 2, center_y + depth / 2
+            ridge_z = building_top + 1.8
+            roof_points = [
+                (left, front, building_top),
+                (right, front, building_top),
+                (left, back, building_top),
+                (right, back, building_top),
+                (left, center_y, ridge_z),
+                (right, center_y, ridge_z),
+            ]
+            offset = len(vertices)
+            vertices.extend(roof_points)
+            faces.extend(
+                (offset + i, offset + j, offset + k)
+                for i, j, k in (
+                    (0, 1, 5), (0, 5, 4),
+                    (2, 4, 5), (2, 5, 3),
+                    (0, 4, 2), (1, 3, 5),
+                )
+            )
+            for start, end in (
+                (0, 1), (1, 5), (5, 3), (3, 2), (2, 4),
+                (4, 0), (4, 5), (0, 2), (1, 3),
+            ):
+                outline_x.extend((roof_points[start][0], roof_points[end][0], None))
+                outline_y.extend((roof_points[start][1], roof_points[end][1], None))
+                outline_z.extend((roof_points[start][2], roof_points[end][2], None))
+            building_top = ridge_z
+        else:
+            overhang = 1.6 if roof_style == "canopy" else 0.7
+            roof_points = append_box(
+                vertices,
+                faces,
+                center_x,
+                center_y,
+                building_top,
+                width + overhang,
+                depth + overhang,
+                0.42,
+            )
+            add_box_outline(roof_points)
+            building_top += 0.42
+            if roof_style == "penthouse":
+                equipment = append_box(
+                    vertices,
+                    faces,
+                    center_x,
+                    center_y,
+                    building_top,
+                    width * 0.42,
+                    depth * 0.38,
+                    1.15,
+                )
+                add_box_outline(equipment)
+                building_top += 1.15
+            elif roof_style == "lab_roof":
+                for panel_offset in (-width * 0.2, width * 0.2):
+                    panel_points = append_box(
+                        vertices,
+                        faces,
+                        center_x + panel_offset,
+                        center_y,
+                        building_top,
+                        width * 0.22,
+                        depth * 0.5,
+                        0.18,
+                    )
+                    add_box_outline(panel_points)
+            elif roof_style == "portico":
+                portico = append_box(
+                    vertices,
+                    faces,
+                    center_x,
+                    center_y - depth / 2 - 0.5,
+                    base_z + 1.8,
+                    width * 0.46,
+                    0.9,
+                    0.3,
+                )
+                add_box_outline(portico)
+
+        intensity = float(row[metric_column])
+        figure.add_trace(
+            go.Mesh3d(
+                name=building_name,
+                meta={"kind": "building"},
+                x=[point[0] for point in vertices],
+                y=[point[1] for point in vertices],
+                z=[point[2] for point in vertices],
+                i=[face[0] for face in faces],
+                j=[face[1] for face in faces],
+                k=[face[2] for face in faces],
+                intensity=[intensity] * len(vertices),
+                intensitymode="vertex",
+                coloraxis="coloraxis",
+                showscale=False,
+                flatshading=True,
+                lighting={
+                    "ambient": 0.62,
+                    "diffuse": 0.78,
+                    "specular": 0.18,
+                    "roughness": 0.78,
+                },
+                customdata=[hover_data] * len(vertices),
+                hovertemplate=hover_template,
+                showlegend=False,
+            )
+        )
+
+        front_y = center_y - depth / 2 - 0.06
+        window_columns = max(3, round(width / 2.5))
+        for floor_index in range(floor_count):
+            window_height = base_z + floor_index * floor_height + floor_height * 0.56
+            for column_index in range(window_columns):
+                window_x.append(
+                    center_x - width / 2
+                    + width * (column_index + 1) / (window_columns + 1)
+                )
+                window_y.append(front_y)
+                window_z.append(window_height)
+                window_customdata.append(hover_data)
+        door_x.append(center_x)
+        door_y.append(front_y - 0.025)
+        door_z.append(base_z + 0.75)
+        door_customdata.append(hover_data)
+
+        label_x.append(center_x)
+        label_y.append(center_y)
+        label_z.append(building_top + 1.05)
+        label_text.append(building_name)
+
+    figure.add_trace(
+        go.Scatter3d(
+            name="Building outlines",
+            x=outline_x,
+            y=outline_y,
+            z=outline_z,
+            mode="lines",
+            line={"color": "#21483A", "width": 3},
+            hoverinfo="skip",
+            showlegend=False,
+        )
+    )
+    figure.add_trace(
+        go.Scatter3d(
+            name="Facade windows",
+            x=window_x,
+            y=window_y,
+            z=window_z,
+            mode="markers",
+            marker={
+                "symbol": "square",
+                "size": 6,
+                "color": "#D9E9E3",
+                "line": {"color": "#365B4A", "width": 1},
+            },
+            customdata=window_customdata,
+            hovertemplate=hover_template,
+            showlegend=False,
+        )
+    )
+    figure.add_trace(
+        go.Scatter3d(
+            name="Building entrances",
+            x=door_x,
+            y=door_y,
+            z=door_z,
+            mode="markers",
+            marker={
+                "symbol": "square",
+                "size": 9,
+                "color": "#60472F",
+                "line": {"color": "#FFFFFF", "width": 1},
+            },
+            customdata=door_customdata,
+            hovertemplate=hover_template,
+            showlegend=False,
+        )
+    )
+    figure.add_trace(
+        go.Scatter3d(
+            name="Building names",
+            x=label_x,
+            y=label_y,
+            z=label_z,
+            mode="text",
+            text=label_text,
+            textposition="top center",
+            textfont={"size": 19, "color": PRIMARY_GREEN},
+            hoverinfo="skip",
+            showlegend=False,
+        )
+    )
+
+    tree_x = [-8, -8, 48, 48, 10, 30, 10, 30]
+    tree_y = [-6, 26, -6, 26, -6, -6, 26, 26]
+    trunk_x: list[float | None] = []
+    trunk_y: list[float | None] = []
+    trunk_z: list[float | None] = []
+    for x_value, y_value in zip(tree_x, tree_y):
+        trunk_x.extend((x_value, x_value, None))
+        trunk_y.extend((y_value, y_value, None))
+        trunk_z.extend((0.12, 1.65, None))
+    figure.add_trace(
+        go.Scatter3d(
+            name="Tree trunks",
+            x=trunk_x,
+            y=trunk_y,
+            z=trunk_z,
+            mode="lines",
+            line={"color": "#765A3A", "width": 4},
+            hoverinfo="skip",
+            showlegend=False,
+        )
+    )
+    figure.add_trace(
+        go.Scatter3d(
+            name="Campus greenery",
+            x=tree_x,
+            y=tree_y,
+            z=[2.15] * len(tree_x),
+            mode="markers",
+            marker={
+                "symbol": "circle",
+                "size": 13,
+                "color": "#438A56",
+                "line": {"color": "#2E6941", "width": 1},
+            },
+            hoverinfo="skip",
+            showlegend=False,
+        )
+    )
+
     figure.update_layout(
-        title=f"{metric_label} by building · {selected_timestamp:%b %d, %H:%M}",
+        title=(
+            f"{metric_label} by building · "
+            f"{pd.Timestamp(map_data['timestamp'].iloc[0]):%b %d, %H:%M}"
+        ),
         title_font={"size": 23, "color": PRIMARY_GREEN},
-        xaxis={"visible": False, "range": [-0.65, 2.65], "fixedrange": True},
-        yaxis={"visible": False, "range": [-0.55, 1.55], "fixedrange": True},
+        coloraxis={
+            "colorscale": color_scale,
+            "cmin": 0,
+            "cmax": color_maximum,
+            "showscale": True,
+            "colorbar": {
+                "title": {
+                    "text": metric_label,
+                    "font": {"size": 17, "color": PRIMARY_GREEN},
+                },
+                "tickformat": tick_format,
+                "tickfont": {"size": 16, "color": CHARCOAL},
+                "thickness": 20,
+            },
+        },
+        scene={
+            "xaxis": {"visible": False, "range": [-12, 52]},
+            "yaxis": {"visible": False, "range": [-10, 30]},
+            "zaxis": {"visible": False, "range": [0, 18]},
+            "aspectmode": "data",
+            "bgcolor": LIGHT_BACKGROUND,
+            "dragmode": "orbit",
+            "uirevision": f"smart-campus-camera-{camera_revision}",
+            "camera": {
+                "eye": {"x": 1.12, "y": -1.3, "z": 0.9},
+                "center": {"x": 0, "y": 0, "z": -0.08},
+                "up": {"x": 0, "y": 0, "z": 1},
+            },
+        },
         showlegend=False,
-        height=420,
-        margin={"l": 12, "r": 28, "t": 72, "b": 12},
+        autosize=True,
+        height=700,
+        margin={"l": 8, "r": 12, "t": 54, "b": 8},
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor=LIGHT_BACKGROUND,
         font={"family": "Arial, sans-serif", "color": CHARCOAL, "size": 16},
         hoverlabel={
             "bgcolor": PRIMARY_GREEN,
             "bordercolor": ACCENT_GREEN,
-            "font": {"color": "#FFFFFF", "size": 15},
+            "font": {"color": "#FFFFFF", "size": 17},
+        },
+        uirevision="smart-campus-map",
+    )
+    st.plotly_chart(
+        figure,
+        width="stretch",
+        key="smart_campus_map",
+        config={
+            "scrollZoom": True,
+            "displaylogo": False,
+            "modeBarButtonsToRemove": [
+                "resetCameraDefault",
+                "resetCameraLastSave",
+            ],
         },
     )
-    st.plotly_chart(figure, width="stretch", key="smart_campus_map")
+    st.caption(
+        "Drag to orbit, scroll to zoom, use the chart toolbar to pan, and select "
+        "Reset camera view to restore the default angle and zoom. For reliable "
+        "building selection, use the Building Details "
+        "tab's Building detail selector."
+    )
 
 
 def show_smart_campus_building_intelligence(frame: pd.DataFrame) -> None:
@@ -3635,7 +4314,7 @@ def main() -> None:
     st.set_page_config(page_title="Campus-Ledger", layout="wide")
     apply_dashboard_style()
     if st.session_state.get("active_page") not in NAVIGATION_OPTIONS:
-        st.session_state["active_page"] = "Campus Overview"
+        st.session_state["active_page"] = "Home"
     selected_page = st.session_state["active_page"]
     st.sidebar.markdown(
         """
@@ -3646,30 +4325,31 @@ def main() -> None:
         """,
         unsafe_allow_html=True,
     )
-    st.markdown(
-        f"""
-        <div class="ledger-hero">
-            <div>
-                <div class="ledger-eyebrow">Team Aether · SUSTAIN-IQ 2026 · CE 05</div>
-                <div class="ledger-title">Campus-Ledger</div>
-                <div class="ledger-tagline">Measure. Verify. Reduce.</div>
+    if selected_page != "Home":
+        st.markdown(
+            f"""
+            <div class="ledger-hero">
+                <div>
+                    <div class="ledger-eyebrow">Team Aether · SUSTAIN-IQ 2026 · CE 05</div>
+                    <div class="ledger-title">Campus-Ledger</div>
+                    <div class="ledger-tagline">Measure. Verify. Reduce.</div>
+                </div>
+                <div>
+                    <div class="ledger-breadcrumb">
+                        Campus-Ledger &rsaquo; {selected_page}
+                    </div>
+                    <div class="ledger-subtitle">
+                        Campus Carbon Ledger<br>
+                        SUSTAIN-IQ | CE 05 · Intelligent Campus Energy &amp; Carbon Auditing Platform
+                    </div>
+                    <div class="ledger-demo-badge">
+                        SYNTHETIC DEMONSTRATION DATA · NOT LIVE MONITORING
+                    </div>
+                </div>
             </div>
-            <div>
-                <div class="ledger-breadcrumb">
-                    Campus-Ledger &rsaquo; {selected_page}
-                </div>
-                <div class="ledger-subtitle">
-                    Campus Carbon Ledger<br>
-                    SUSTAIN-IQ | CE 05 · Intelligent Campus Energy &amp; Carbon Auditing Platform
-                </div>
-                <div class="ledger-demo-badge">
-                    SYNTHETIC DEMONSTRATION DATA · NOT LIVE MONITORING
-                </div>
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+            """,
+            unsafe_allow_html=True,
+        )
 
     if not LEDGER_PATH.exists():
         st.error(
@@ -3699,7 +4379,9 @@ def main() -> None:
     if filtered_ledger.empty:
         st.warning("No hourly records are available for the selected date range.")
 
-    if selected_page == "Campus Overview":
+    if selected_page == "Home":
+        show_home_page()
+    elif selected_page == "Campus Overview":
         show_campus_overview(filtered_ledger, ledger)
     elif selected_page == "Smart Campus Building Intelligence":
         show_smart_campus_building_intelligence(filtered_ledger)
