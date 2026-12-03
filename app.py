@@ -127,39 +127,136 @@ def apply_dashboard_style() -> None:
             background: #F0F5F2;
             color: #172B24;
             font-family: "Segoe UI", Arial, sans-serif;
+            font-size: 18px !important;
+            line-height: 1.5;
         }
         [data-testid="stAppViewContainer"] {
             background: #F0F5F2;
         }
         .block-container {
-            max-width: 1440px;
-            padding-top: 3.6rem;
+            max-width: none;
+            padding-left: clamp(1.25rem, 2.5vw, 2.75rem);
+            padding-right: clamp(1.25rem, 2.5vw, 2.75rem);
+            padding-top: 2rem;
             padding-bottom: 2rem;
         }
-        h1, h2, h3 {
+        h1, h2, h3, h4, h5, h6 {
             color: #103D30;
             letter-spacing: -0.025em;
+        }
+        [data-testid="stMain"] h1 {
+            font-size: clamp(2rem, 2.6vw, 2.25rem) !important;
+            line-height: 1.15;
+            font-weight: 750;
+        }
+        [data-testid="stMain"] h2 {
+            font-size: clamp(26px, 1.55vw, 30px) !important;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+        [data-testid="stMain"] h3 {
+            color: #103D30;
+            font-size: clamp(2rem, 2.35vw, 2.25rem) !important;
+            font-weight: 750;
+            line-height: 1.2;
+        }
+        [data-testid="stMain"] h4 {
+            font-size: clamp(26px, 1.45vw, 28px) !important;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+        [data-testid="stVerticalBlockBorderWrapper"] h4 {
+            font-size: clamp(22px, 1.25vw, 24px) !important;
+        }
+        [data-testid="stLayoutWrapper"] h4 {
+            font-size: clamp(22px, 1.25vw, 24px) !important;
+        }
+        [data-testid="stMain"] h5,
+        [data-testid="stMain"] h6 {
+            font-size: clamp(1.25rem, 1.5vw, 1.4rem) !important;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        [data-testid="stMain"] [data-testid="stMarkdownContainer"] p,
+        [data-testid="stMain"] [data-testid="stAlertContent"] p {
+            color: #253B32;
+            font-size: clamp(18px, 1.25vw, 20px) !important;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+        [data-testid="stMain"] [data-testid="stMarkdownContainer"] ul,
+        [data-testid="stMain"] [data-testid="stMarkdownContainer"] ol,
+        [data-testid="stMain"] [data-testid="stMarkdownContainer"] li {
+            color: #253B32;
+            font-size: clamp(18px, 1.25vw, 20px) !important;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+        [data-testid="stMain"] [data-testid="stCaptionContainer"],
+        [data-testid="stMain"] [data-testid="stCaptionContainer"] p {
+            color: #40594D;
+            font-size: clamp(0.94rem, 1.05vw, 1rem) !important;
+            font-weight: 500 !important;
+            line-height: 1.45;
+        }
+        [data-testid="stWidgetLabel"] p,
+        [data-testid="stWidgetLabel"] label,
+        [data-testid="stWidgetLabel"] {
+            color: #29483A;
+            font-size: 1.1rem !important;
+            font-weight: 650;
+            line-height: 1.35;
+        }
+        [data-testid="stSelectbox"] [role="combobox"],
+        [data-testid="stDateInput"] input,
+        [data-testid="stTextInput"] input {
+            font-size: 1.1rem !important;
         }
         [data-testid="stMetric"] {
             background: #ffffff;
             border: 1px solid #DCE7E0;
             border-left: 4px solid #21865B;
             border-radius: 11px;
-            padding: 0.8rem 0.95rem;
+            min-height: 8.5rem;
+            padding: 1.2rem 1.25rem;
             box-shadow: 0 2px 8px rgba(16, 61, 48, 0.05);
             height: 100%;
         }
         [data-testid="stMetricLabel"] {
-            color: #4B6257;
-            font-weight: 600;
+            color: #40594D !important;
+            font-size: clamp(1.125rem, 1.2vw, 1.25rem) !important;
+            font-weight: 650 !important;
+            line-height: 1.3;
+        }
+        [data-testid="stMetricLabel"] [data-testid="stMarkdownContainer"] {
+            font-size: inherit !important;
+            min-width: 0;
+            overflow: visible !important;
+            text-overflow: clip !important;
+            white-space: normal !important;
+        }
+        [data-testid="stMetricLabel"] [data-testid="stMarkdownContainer"] p {
+            font-size: inherit !important;
+            line-height: inherit !important;
+            overflow-wrap: anywhere !important;
+            white-space: normal !important;
         }
         [data-testid="stMetricValue"] {
-            color: #103D30;
-            font-weight: 700;
-            font-size: clamp(1.05rem, 1.45vw, 1.55rem) !important;
-            line-height: 1.2;
+            color: #103D30 !important;
+            font-weight: 750 !important;
+            font-size: clamp(2.25rem, 2.2vw, 2.625rem) !important;
+            line-height: 1.12;
             white-space: normal !important;
             overflow-wrap: anywhere;
+        }
+        [data-testid="stMetricValue"] [data-testid="stMarkdownContainer"],
+        [data-testid="stMetricValue"] [data-testid="stMarkdownContainer"] p {
+            color: inherit !important;
+            font-size: inherit !important;
+            font-weight: inherit !important;
+            line-height: inherit !important;
+            overflow-wrap: anywhere !important;
+            white-space: normal !important;
         }
         [data-testid="stMetricValue"] > div {
             white-space: normal !important;
@@ -168,8 +265,11 @@ def apply_dashboard_style() -> None:
         }
         div.stButton > button {
             border-radius: 9px;
-            font-weight: 650;
-            min-height: 2.45rem;
+            font-size: 1.125rem !important;
+            font-weight: 700 !important;
+            line-height: 1.3;
+            min-height: 3.15rem;
+            padding: 0.65rem 1rem;
             border-color: #C8D9CF;
         }
         div.stButton > button[kind="primary"] {
@@ -200,28 +300,36 @@ def apply_dashboard_style() -> None:
         }
         .ledger-eyebrow {
             color: #BFE7D2;
-            font-size: 0.72rem;
+            font-size: 0.95rem;
             font-weight: 700;
             letter-spacing: 0.12em;
             text-transform: uppercase;
         }
         .ledger-title {
             color: #ffffff;
-            font-size: clamp(1.7rem, 2.3vw, 2.15rem);
+            font-size: clamp(2.75rem, 3.3vw, 3rem);
             font-weight: 750;
             letter-spacing: -0.035em;
-            line-height: 1.15;
-            margin: 0.2rem 0;
+            line-height: 1.1;
+            margin: 0.3rem 0;
         }
         .ledger-tagline {
             color: #CBE8D7;
-            font-size: 0.88rem;
-            font-weight: 600;
+            font-size: 1.15rem;
+            font-weight: 650;
+        }
+        .ledger-breadcrumb {
+            color: #E5F1E9;
+            font-size: 1.125rem;
+            font-weight: 700;
+            line-height: 1.4;
+            text-align: right;
         }
         .ledger-subtitle {
             color: #E5F1E9;
-            font-size: 0.92rem;
-            font-weight: 550;
+            font-size: 1.125rem;
+            font-weight: 600;
+            line-height: 1.45;
             text-align: right;
         }
         .ledger-demo-badge {
@@ -230,15 +338,32 @@ def apply_dashboard_style() -> None:
             border-radius: 999px;
             color: #103D30;
             display: inline-block;
-            font-size: 0.68rem;
+            font-size: 0.94rem;
             font-weight: 750;
             letter-spacing: 0.055em;
             margin-top: 0.55rem;
-            padding: 0.28rem 0.62rem;
+            padding: 0.38rem 0.72rem;
         }
         [data-testid="stSidebar"] {
             background: #E7EFEA;
             border-right: 1px solid #D4E1D9;
+        }
+        .sidebar-brand {
+            border-bottom: 1px solid #D4E1D9;
+            margin: 0 0 0.75rem;
+            padding: 0.15rem 0 0.9rem;
+        }
+        .sidebar-brand-title {
+            color: #103D30;
+            font-size: 1.65rem;
+            font-weight: 750;
+            letter-spacing: -0.025em;
+        }
+        .sidebar-brand-tagline {
+            color: #4B6257;
+            font-size: 1.08rem;
+            font-weight: 650;
+            margin-top: 0.12rem;
         }
         [data-testid="stSidebar"] h1,
         [data-testid="stSidebar"] h2,
@@ -246,18 +371,56 @@ def apply_dashboard_style() -> None:
             color: #103D30;
         }
         [data-testid="stSidebar"] [role="radiogroup"] label {
+            align-items: flex-start;
             border-radius: 8px;
             color: #29483A;
-            margin: 0.08rem 0;
-            padding: 0.32rem 0.4rem;
+            display: flex;
+            font-size: clamp(1.125rem, 1.25vw, 1.2rem) !important;
+            font-weight: 600;
+            line-height: 1.4;
+            margin: 0.22rem 0;
+            min-height: 3rem;
+            padding: 0.62rem 0.72rem;
             transition: background-color 120ms ease, color 120ms ease;
+            width: 100%;
+        }
+        [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+            background: #21865B;
+            color: #ffffff !important;
+            font-weight: 750 !important;
+        }
+        [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked):hover {
+            background: #176B48;
+            color: #ffffff;
+        }
+        [data-testid="stSidebar"] [role="radiogroup"] input[type="radio"] {
+            height: 1px;
+            margin: 0;
+            opacity: 0;
+            overflow: hidden;
+            position: absolute;
+            width: 1px;
+        }
+        [data-testid="stSidebar"] [role="radiogroup"] label:has(input:focus-visible) {
+            outline: 3px solid #103D30;
+            outline-offset: 2px;
+        }
+        [data-testid="stSidebar"] [role="radiogroup"] label > div {
+            width: 100%;
+        }
+        [data-testid="stSidebar"] [role="radiogroup"] label p {
+            color: inherit !important;
+            font-size: clamp(18px, 1.25vw, 19px) !important;
+            font-weight: inherit !important;
+            line-height: inherit;
+            margin: 0;
+        }
+        [data-testid="stSidebar"] [role="radiogroup"] label > div > div:first-child {
+            display: none;
         }
         [data-testid="stSidebar"] [role="radiogroup"] label:hover {
             background: #DCE9E1;
             color: #103D30;
-        }
-        [data-testid="stSidebar"] input[type="radio"] {
-            accent-color: #21865B;
         }
         [data-testid="stVerticalBlockBorderWrapper"] {
             border-color: #DCE7E0 !important;
@@ -269,26 +432,95 @@ def apply_dashboard_style() -> None:
             border-bottom: 1px solid #D4E1D9;
         }
         .stTabs [data-baseweb="tab"] {
-            color: #4B6257;
-            font-weight: 600;
-            padding: 0.55rem 0.85rem;
+            color: #40594D;
+            font-size: 1.1rem !important;
+            font-weight: 650;
+            padding: 0.7rem 0.95rem;
         }
         .stTabs [aria-selected="true"] {
             color: #103D30 !important;
         }
+        [data-testid="stDataFrame"],
+        [data-testid="stTable"],
+        [data-testid="stDataFrame"] table,
+        [data-testid="stTable"] table {
+            color: #253B32;
+            font-size: 17px !important;
+            line-height: 1.4;
+        }
+        [data-testid="stTable"] th,
+        [data-testid="stTable"] td {
+            font-size: 17px !important;
+            line-height: 1.4;
+            padding: 0.55rem 0.7rem;
+        }
+        [data-testid="stTable"] th {
+            font-weight: 700;
+        }
+        [data-testid="stDataFrame"] {
+            --gdg-font-size: 17px;
+            --gdg-font-family: "Segoe UI", Arial, sans-serif;
+        }
+        [data-testid="stDataFrame"] iframe {
+            font-size: 17px !important;
+        }
+        [data-testid="stMain"] .js-plotly-plot .gtitle {
+            font-weight: 700 !important;
+        }
         @media (max-width: 700px) {
             .block-container {
-                padding-left: 1rem;
-                padding-right: 1rem;
-                padding-top: 3.2rem;
+                padding-left: 0.9rem;
+                padding-right: 0.9rem;
+                padding-top: 1rem;
             }
             .ledger-hero {
                 align-items: flex-start;
                 flex-direction: column;
                 gap: 0.4rem;
             }
+            .ledger-breadcrumb,
             .ledger-subtitle {
                 text-align: left;
+            }
+            .ledger-title {
+                font-size: clamp(2rem, 8vw, 2.5rem);
+            }
+            [data-testid="stMain"] h1 {
+                font-size: 1.8rem !important;
+            }
+            [data-testid="stMain"] h2 {
+                font-size: 1.55rem !important;
+            }
+            [data-testid="stMain"] h3 {
+                font-size: 1.75rem !important;
+            }
+            [data-testid="stMain"] h4 {
+                font-size: 1.3rem !important;
+            }
+            [data-testid="stVerticalBlockBorderWrapper"] h4 {
+                font-size: 1.15rem !important;
+            }
+            [data-testid="stMain"] [data-testid="stMarkdownContainer"] p,
+            [data-testid="stMain"] [data-testid="stAlertContent"] p {
+                font-size: 1rem !important;
+            }
+            [data-testid="stMain"] [data-testid="stCaptionContainer"],
+            [data-testid="stMain"] [data-testid="stCaptionContainer"] p {
+                font-size: 0.9rem !important;
+            }
+            [data-testid="stMetricValue"] {
+                font-size: clamp(1.75rem, 6vw, 2.1rem) !important;
+            }
+            [data-testid="stMetricLabel"] {
+                font-size: 1rem !important;
+            }
+            [data-testid="stMetric"] {
+                min-height: 7.25rem;
+                padding: 0.9rem;
+            }
+            div.stButton > button {
+                font-size: 1rem !important;
+                min-height: 2.8rem;
             }
         }
         .building-photo-placeholder {
@@ -298,7 +530,7 @@ def apply_dashboard_style() -> None:
             border-radius: 10px;
             color: #365848;
             display: flex;
-            font-size: 0.9rem;
+            font-size: 1.125rem;
             gap: 0.75rem;
             height: 110px;
             justify-content: center;
@@ -511,28 +743,34 @@ def style_chart(figure: go.Figure) -> go.Figure:
         template="plotly_white",
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="#ffffff",
-        font={"family": "Arial, sans-serif", "color": CHARCOAL, "size": 12},
-        title={"font": {"size": 16, "color": PRIMARY_GREEN}, "x": 0.02, "xanchor": "left"},
+        font={"family": "Arial, sans-serif", "color": CHARCOAL, "size": 16},
+        title={"font": {"size": 23, "color": PRIMARY_GREEN}, "x": 0.02, "xanchor": "left"},
         legend={
             "title": None,
             "orientation": "h",
             "y": 1.1,
             "x": 0,
-            "font": {"size": 11},
+            "font": {"size": 16},
         },
         hoverlabel={
             "bgcolor": PRIMARY_GREEN,
             "bordercolor": ACCENT_GREEN,
-            "font": {"color": "#FFFFFF", "size": 12},
+            "font": {"color": "#FFFFFF", "size": 15},
         },
-        margin={"l": 12, "r": 16, "t": 54, "b": 12},
-        height=360,
+        margin={"l": 20, "r": 24, "t": 78, "b": 22},
+        height=440,
     )
-    figure.update_xaxes(showgrid=False, linecolor="#DCE7E0", tickfont={"size": 11})
+    figure.update_xaxes(
+        showgrid=False,
+        linecolor="#DCE7E0",
+        tickfont={"size": 16},
+        title_font={"size": 16},
+    )
     figure.update_yaxes(
         gridcolor="#E8EEE9",
         zerolinecolor="#DCE7E0",
-        tickfont={"size": 11},
+        tickfont={"size": 16},
+        title_font={"size": 16},
     )
     return figure
 
@@ -1464,13 +1702,18 @@ def show_carbon_reduction_simulator(frame: pd.DataFrame) -> None:
         )
         figure.update_layout(
             title="Baseline vs. hypothetical emissions",
+            title_font={"size": 23, "color": PRIMARY_GREEN},
             showlegend=False,
-            margin=dict(l=12, r=12, t=48, b=12),
+            margin=dict(l=20, r=20, t=72, b=20),
             plot_bgcolor="white",
             paper_bgcolor="white",
-            font=dict(color=CHARCOAL, family="Arial, sans-serif"),
+            font=dict(color=CHARCOAL, family="Arial, sans-serif", size=16),
             yaxis_title="Emissions (kg CO₂)",
+            yaxis_title_font={"size": 16},
+            yaxis_tickfont={"size": 16},
             xaxis_title=None,
+            xaxis_tickfont={"size": 16},
+            height=440,
         )
         figure.update_traces(
             textposition="outside",
@@ -2170,7 +2413,7 @@ def show_building_intelligence_map(
                 "Canteen",
             ],
             textposition="middle center",
-            textfont={"size": 11, "color": PRIMARY_GREEN},
+            textfont={"size": 16, "color": PRIMARY_GREEN},
             marker={
                 "symbol": "square",
                 "size": 104,
@@ -2180,8 +2423,12 @@ def show_building_intelligence_map(
                 "cmax": color_maximum,
                 "showscale": True,
                 "colorbar": {
-                    "title": {"text": metric_label},
+                    "title": {
+                        "text": metric_label,
+                        "font": {"size": 16, "color": PRIMARY_GREEN},
+                    },
                     "tickformat": tick_format,
+                    "tickfont": {"size": 16},
                     "thickness": 14,
                 },
                 "line": {"color": PRIMARY_GREEN, "width": 2},
@@ -2202,18 +2449,19 @@ def show_building_intelligence_map(
     )
     figure.update_layout(
         title=f"{metric_label} by building · {selected_timestamp:%b %d, %H:%M}",
+        title_font={"size": 23, "color": PRIMARY_GREEN},
         xaxis={"visible": False, "range": [-0.65, 2.65], "fixedrange": True},
         yaxis={"visible": False, "range": [-0.55, 1.55], "fixedrange": True},
         showlegend=False,
-        height=360,
-        margin={"l": 8, "r": 24, "t": 58, "b": 8},
+        height=420,
+        margin={"l": 12, "r": 28, "t": 72, "b": 12},
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor=LIGHT_BACKGROUND,
-        font={"family": "Arial, sans-serif", "color": CHARCOAL, "size": 12},
+        font={"family": "Arial, sans-serif", "color": CHARCOAL, "size": 16},
         hoverlabel={
             "bgcolor": PRIMARY_GREEN,
             "bordercolor": ACCENT_GREEN,
-            "font": {"color": "#FFFFFF", "size": 12},
+            "font": {"color": "#FFFFFF", "size": 15},
         },
     )
     st.plotly_chart(figure, width="stretch", key="smart_campus_map")
@@ -2969,71 +3217,62 @@ def show_overview_navigation() -> None:
         (
             "Building Intelligence",
             "Explore simulated building loads, carbon and reconciliation.",
-            "🏢",
             "Smart Campus Building Intelligence",
             "building",
         ),
         (
             "Sustainability Insights",
             "Review trends and indicative sustainability opportunities.",
-            "🌱",
             "Smart Sustainability Insights",
             "sustainability",
         ),
         (
             "Sustainability Advisor",
             "Explore explainable, building-specific opportunities.",
-            "🧭",
             "Smart Sustainability Advisor",
             "advisor",
         ),
         (
             "Carbon Simulator",
             "Compare a hypothetical shift to observed lower-carbon hours.",
-            "♻️",
             "Carbon Reduction Simulator",
             "simulator",
         ),
         (
             "Download Audit Report",
             "Generate a traceable PDF for this reporting period.",
-            "📄",
             "Download Audit Report",
             "audit_report",
         ),
         (
             "Data Quality",
             "See data completeness, quality flags and limitations.",
-            "✓",
             "Data Quality and Transparency",
             "quality",
         ),
         (
             "Audit Trail",
             "Trace hourly records to their source and quality details.",
-            "🧾",
             "Explainable Audit Trail",
             "audit",
         ),
         (
             "Cryptographic Integrity",
             "Verify hashes, signatures and on-demand tamper demos.",
-            "🔐",
             "Cryptographic Integrity",
             "integrity",
         ),
     )
     for start in range(0, len(destinations), 3):
         columns = st.columns(3)
-        for column, (label, description, icon, destination, key_suffix) in zip(
+        for column, (label, description, destination, key_suffix) in zip(
             columns, destinations[start : start + 3]
         ):
             with column.container(border=True):
-                st.markdown(f"#### {icon} {label}")
+                st.markdown(f"#### {label}")
                 st.caption(description)
                 st.button(
                     "Open section",
-                    icon="↗️",
                     key=f"overview_nav_{key_suffix}",
                     on_click=navigate_to_page,
                     args=(destination,),
@@ -3393,10 +3632,22 @@ def show_cryptographic_integrity(ledger: pd.DataFrame) -> None:
 
 def main() -> None:
     """Render one navigation-selected dashboard section at a time."""
-    st.set_page_config(page_title="Campus-Ledger", page_icon="🌱", layout="wide")
+    st.set_page_config(page_title="Campus-Ledger", layout="wide")
     apply_dashboard_style()
-    st.markdown(
+    if st.session_state.get("active_page") not in NAVIGATION_OPTIONS:
+        st.session_state["active_page"] = "Campus Overview"
+    selected_page = st.session_state["active_page"]
+    st.sidebar.markdown(
         """
+        <div class="sidebar-brand">
+            <div class="sidebar-brand-title">Campus-Ledger</div>
+            <div class="sidebar-brand-tagline">Measure. Verify. Reduce.</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        f"""
         <div class="ledger-hero">
             <div>
                 <div class="ledger-eyebrow">Team Aether · SUSTAIN-IQ 2026 · CE 05</div>
@@ -3404,6 +3655,9 @@ def main() -> None:
                 <div class="ledger-tagline">Measure. Verify. Reduce.</div>
             </div>
             <div>
+                <div class="ledger-breadcrumb">
+                    Campus-Ledger &rsaquo; {selected_page}
+                </div>
                 <div class="ledger-subtitle">
                     Campus Carbon Ledger<br>
                     SUSTAIN-IQ | CE 05 · Intelligent Campus Energy &amp; Carbon Auditing Platform
@@ -3435,8 +3689,6 @@ def main() -> None:
         st.warning("The ledger file contains no hourly records.")
         return
 
-    if st.session_state.get("active_page") not in NAVIGATION_OPTIONS:
-        st.session_state["active_page"] = "Campus Overview"
     st.sidebar.radio(
         "Navigation",
         options=NAVIGATION_OPTIONS,
@@ -3447,7 +3699,6 @@ def main() -> None:
     if filtered_ledger.empty:
         st.warning("No hourly records are available for the selected date range.")
 
-    selected_page = st.session_state["active_page"]
     if selected_page == "Campus Overview":
         show_campus_overview(filtered_ledger, ledger)
     elif selected_page == "Smart Campus Building Intelligence":
